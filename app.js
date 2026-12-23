@@ -48,4 +48,16 @@ function applySiteConfig(config) {
 
 document.addEventListener("DOMContentLoaded", () => {
   applySiteConfig(SITE_CONFIG);
+
+  // Track outbound affiliate-link clicks for diagnostics. This is NOT a purchase.
+  document.querySelectorAll('[data-config="affiliate-url"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'affiliate_click', {
+          event_category: 'engagement',
+          event_label: 'SonoVive affiliate link'
+        });
+      }
+    });
+  });
 });
